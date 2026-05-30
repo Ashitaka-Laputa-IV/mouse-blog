@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="blog-list">
+    <h1>blog</h1>
+
+    <form class="search-form" action="/blog" method="get">
+        <input type="text" name="q" value="{{ query }}" placeholder="search posts..." class="search-input">
+    </form>
+
+    {% if tags %}
+    <div class="tag-cloud">
+        {% for tag, count in tags.items() %}
+        <a href="/blog?tag={{ tag }}" class="tag{% if tag == active_tag %} active{% endif %}">{{ tag }}<span class="tag-count">{{ count }}</span></a>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% for post in pagination.posts %}
+    <article class="post-item">
+        <time datetime="{{ post.date.strftime('%Y-%m-%d') }}">{{ post.date.strftime('%Y-%m-%d') }}</time>
+        <a href="/blog/{{ post.slug }}" class="post-link">{{ post.title }}</a>
+        {% if post.tags %}
+        <div class="post-tags">
+            {% for tag in post.tags %}
+            <span class="tag-small">{{ tag }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% if post.summary %}
+        <p class="post-summary">{{ post.summary }}</p>
+        {% endif %}
+    </article>
+    {% endfor %}
+
+    {% if pagination.total_pages > 1 %}
+    <nav class="pagination">
+        {% if pagination.has_prev %}
+        <a href="/blog?page={{ pagination.page - 1 }}{% if query %}&q={{ query }}{% endif %}{% if active_tag %}&tag={{ active_tag }}{% endif %}" class="page-link">&larr; prev</a>
+        {% endif %}
+        <span class="page-info">{{ pagination.page }} / {{ pagination.total_pages }}</span>
+        {% if pagination.has_next %}
+        <a href="/blog?page={{ pagination.page + 1 }}{% if query %}&q={{ query }}{% endif %}{% if active_tag %}&tag={{ active_tag }}{% endif %}" class="page-link">next &rarr;</a>
+        {% endif %}
+    </nav>
+    {% endif %}
+</section>
+{% endblock %}

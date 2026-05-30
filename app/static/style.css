@@ -1,0 +1,460 @@
+:root {
+    --bg: #1a1a2e;
+    --bg-alt: #16213e;
+    --text: #c8c8d4;
+    --text-dim: #7a7a8e;
+    --accent: #e2e2e2;
+    --link: #a8b1ff;
+    --link-hover: #c8cdff;
+    --border: #2a2a3e;
+    --tag-bg: #2a2a4e;
+    --tag-text: #a0a0cc;
+    --highlight-bg: #0d0d1a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", "SF Mono", "Consolas", monospace;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+}
+
+header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--accent);
+}
+
+.nav-links a {
+    margin-left: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+main {
+    min-height: 70vh;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    margin-top: 3rem;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.1rem; }
+
+p {
+    margin-bottom: 0.75rem;
+}
+
+.intro h1 {
+    margin-bottom: 0.75rem;
+}
+
+.home-nav {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.home-nav a {
+    font-size: 0.9rem;
+}
+
+.blog-list h1 {
+    margin-bottom: 1rem;
+}
+
+.search-form {
+    margin-bottom: 1.25rem;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.85rem;
+    border-radius: 2px;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: var(--link);
+}
+
+.search-input::placeholder {
+    color: var(--text-dim);
+}
+
+.tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.15rem 0.5rem;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 0.75rem;
+    border-radius: 2px;
+}
+
+.tag:hover {
+    background: var(--border);
+    text-decoration: none;
+    color: var(--accent);
+}
+
+.tag.active {
+    background: var(--link);
+    color: var(--bg);
+}
+
+.tag-count {
+    font-size: 0.65rem;
+    opacity: 0.7;
+}
+
+.post-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.post-item time {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    display: block;
+    margin-bottom: 0.15rem;
+}
+
+.post-link {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.post-summary {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-top: 0.25rem;
+    margin-bottom: 0;
+}
+
+.post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.25rem;
+}
+
+.tag-small {
+    font-size: 0.65rem;
+    padding: 0.1rem 0.35rem;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    border-radius: 2px;
+}
+
+.tag-small:hover {
+    text-decoration: none;
+    color: var(--accent);
+}
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+}
+
+.page-info {
+    color: var(--text-dim);
+}
+
+.blog-post header {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0.5rem;
+}
+
+.post-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+}
+
+.post-content {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.post-content h1 { margin-top: 1.5rem; }
+.post-content h2 { margin-top: 1.25rem; }
+.post-content h3 { margin-top: 1rem; }
+
+.post-content ul, .post-content ol {
+    padding-left: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.post-content li {
+    margin-bottom: 0.25rem;
+}
+
+.post-content blockquote {
+    border-left: 3px solid var(--border);
+    padding-left: 1rem;
+    margin: 1rem 0;
+    color: var(--text-dim);
+}
+
+.post-content code {
+    font-family: inherit;
+    background: var(--bg-alt);
+    padding: 0.1rem 0.3rem;
+    border-radius: 2px;
+    font-size: 0.85em;
+}
+
+.post-content pre {
+    background: var(--highlight-bg);
+    padding: 1rem;
+    overflow-x: auto;
+    margin-bottom: 0.75rem;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+}
+
+.post-content pre code {
+    background: none;
+    padding: 0;
+    font-size: 0.8rem;
+}
+
+.post-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+.post-content a {
+    text-decoration: underline;
+}
+
+.post-content table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 0.75rem;
+}
+
+.post-content th, .post-content td {
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.6rem;
+    text-align: left;
+}
+
+.post-content th {
+    background: var(--bg-alt);
+    color: var(--accent);
+}
+
+.post-footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+}
+
+.project-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.project-item h2 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.project-item h2 a {
+    color: var(--accent);
+}
+
+.project-item p {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-bottom: 0.25rem;
+}
+
+.project-item.featured {
+    border-left: 3px solid var(--link);
+    padding-left: 0.75rem;
+}
+
+.project-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-top: 0.15rem;
+}
+
+.lang-dot {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--link);
+}
+
+.lang-dot[data-lang="Python"] { background: #3572A5; }
+.lang-dot[data-lang="JavaScript"] { background: #f1e05a; }
+.lang-dot[data-lang="TypeScript"] { background: #3178c6; }
+.lang-dot[data-lang="Go"] { background: #00ADD8; }
+.lang-dot[data-lang="Rust"] { background: #dea584; }
+.lang-dot[data-lang="Java"] { background: #b07219; }
+.lang-dot[data-lang="C"] { background: #555555; }
+.lang-dot[data-lang="C++"] { background: #f34b7d; }
+.lang-dot[data-lang="HTML"] { background: #e34c26; }
+.lang-dot[data-lang="CSS"] { background: #563d7c; }
+.lang-dot[data-lang="Shell"] { background: #89e051; }
+
+.lang-name {
+    font-size: 0.75rem;
+}
+
+.project-stat {
+    font-size: 0.7rem;
+}
+
+.project-date {
+    font-size: 0.7rem;
+    margin-left: auto;
+}
+
+.resume h1 {
+    margin-bottom: 1rem;
+}
+
+.not-found {
+    text-align: center;
+    padding: 3rem 0;
+}
+
+.not-found h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.highlight {
+    background: var(--highlight-bg);
+}
+
+.highlight pre {
+    margin: 0;
+    padding: 1rem;
+    overflow-x: auto;
+}
+
+.highlight .hll { background-color: #2a2a4e; }
+.highlight .c { color: #6a6a8e; font-style: italic; }
+.highlight .k { color: #a8b1ff; }
+.highlight .n { color: #c8c8d4; }
+.highlight .o { color: #a8b1ff; }
+.highlight .s { color: #98c379; }
+.highlight .nb { color: #e5c07b; }
+.highlight .nf { color: #61afef; }
+.highlight .nc { color: #e5c07b; }
+.highlight .nn { color: #c8c8d4; }
+.highlight .m { color: #d19a66; }
+.highlight .p { color: #c8c8d4; }
+
+@media (max-width: 600px) {
+    body {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 0;
+    }
+
+    .nav-links a {
+        margin-left: 0;
+        margin-right: 1rem;
+    }
+
+    .post-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+}

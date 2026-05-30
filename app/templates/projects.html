@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="projects">
+    <h1>projects</h1>
+    {% for project in projects %}
+    <article class="project-item">
+        <h2><a href="{{ project.url }}" target="_blank" rel="noopener">{{ project.name }}</a></h2>
+        <p>{{ project.description or "(no description)" }}</p>
+        <div class="project-meta">
+            {% if project.language %}
+            <span class="lang-dot" data-lang="{{ project.language }}"></span>
+            <span class="lang-name">{{ project.language }}</span>
+            {% endif %}
+            {% if project.stars %}
+            <span class="project-stat">&#9734; {{ project.stars }}</span>
+            {% endif %}
+            {% if project.forks %}
+            <span class="project-stat">&#9282; {{ project.forks }}</span>
+            {% endif %}
+            <span class="project-date">{{ project.updated_at }}</span>
+        </div>
+        {% if project.tags %}
+        <div class="post-tags">
+            {% for tag in project.tags %}
+            <span class="tag-small">{{ tag }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}
